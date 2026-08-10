@@ -1,6 +1,7 @@
 ---
-import { CollectionEntry } from 'astro:content';
+import type { CollectionEntry } from 'astro:content';
 import { paths } from '@/constants/paths';
+import { getCategoryForRecipe } from '@/utils/recipes';
 
 interface Props {
   recipes: Array<CollectionEntry<'recipes'>>;
@@ -15,7 +16,7 @@ const { recipes } = Astro.props;
     <a href={paths.recipe(recipe.id)} class="l-grid">
       <h2 class="title col-span-6 md:col-span-4">{recipe.data.title}</h2>
       <span class="hidden md:flex col-span-4 f-mono">
-        Suppe
+        {getCategoryForRecipe(recipe) ?? '–'}
       </span>
       <span class="hidden md:block col-span-2 f-mono">{recipe.data.ingredients.length.toString().padStart(2, "0")} Zutaten</span>
       <span class="block text-right col-span-6 md:col-span-2 f-mono">{recipe.data.prepTime} min</span>

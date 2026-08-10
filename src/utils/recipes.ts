@@ -1,4 +1,17 @@
+import type { CollectionEntry } from 'astro:content';
 import { getCollection, getEntry, getEntries } from 'astro:content';
+
+export function getCategoryForRecipe(recipe: CollectionEntry<'recipes'>) {
+  const pathParts = recipe.filePath?.split('/');
+
+  if (!pathParts || pathParts.length < 2) return null;
+
+  const category = pathParts[pathParts.length - 2];
+
+  if (!category) return null;
+
+  return category.charAt(0).toUpperCase() + category.slice(1);
+}
 
 export async function getVariantRecipes(id: string) {
   const entry = await getEntry('recipes', id);
