@@ -41,10 +41,8 @@ const { inverted, title, showCloseLink, stats = {} } = Astro.props;
       {showCloseLink ? (
       <a href="/" class="f-mono trigger-button">Schließen</a>
       ) : (
-<button class="f-mono trigger-button" popovertarget="mypopover">Filter</button>
-<div class="popover" id="mypopover" popover>
+
 <a href="/zutaten" class="f-mono trigger-button">Zutaten</a>
-</div>
 )}
     </header>
     <main>
@@ -73,25 +71,6 @@ const { inverted, title, showCloseLink, stats = {} } = Astro.props;
 text-transform: uppercase;
     letter-spacing: 0.05em;
   }
-
-  .trigger-button {
-    transition: color 200ms ease-in-out;
-  }
-
-  .trigger-button:hover {
-    color: var(--color-text-secondary);
-  }
-
-  .popover {
-    margin: 0;
-    top: calc(anchor(bottom) + 0.625rem);
-    right: 0.625rem;
-    justify-self: anchor-center;
-    padding: 0.625rem;
-    width: clamp(200px, 30vw, 300px);
-    border: 1px solid var(--color-border-default);
-  }
-
 
 main {
   margin-right: 0.625rem;

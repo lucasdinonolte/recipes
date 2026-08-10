@@ -2,7 +2,7 @@ import { getCollection } from 'astro:content';
 import { parseIngredient } from 'parse-ingredient';
 import slugify from 'slugify';
 
-import { normalizeIngredient, germanUnits } from '@/constants/ingredients';
+import { normalizeIngredient, germanUnits, ignoreIngredients } from '@/constants/ingredients';
 import { capitalize } from '@/utils/strings';
 
 export interface Ingredient {
@@ -47,6 +47,7 @@ export async function getAllIngredients(): Promise<Ingredient[]> {
 
   // Convert to array and sort by usage count
   return Array.from(ingredientMap.entries())
+    .filter(([name]) => !ignoreIngredients.includes(name))
     .map(([name, recipeIds]) => ({
       name: capitalize(name),
       slug: ingredientSlug(name),

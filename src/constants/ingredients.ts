@@ -271,6 +271,13 @@ export const ingredientAliases: Record<string, string[]> = {
 };
 
 /**
+ * Ingredients to ignore from the list of all ingredients.
+ */
+export const ignoreIngredients = [
+  'salz', 'pfeffer', 'öl', 'olivenöl', 'brühe',
+];
+
+/**
  * Normalize an ingredient name using aliases
  */
 export function normalizeIngredient(ingredient: string): string {

@@ -1,4 +1,4 @@
-import { defineCollection, z } from 'astro:content';
+import { defineCollection, reference, z } from 'astro:content';
 import { glob } from 'astro/loaders';
 
 const recipes = defineCollection({
@@ -8,6 +8,8 @@ const recipes = defineCollection({
     ingredients: z.array(z.string()),
     steps: z.array(z.string()),
     prepTime: z.coerce.number(),
+    tags: z.array(z.string()).optional(),
+    variants: z.array(reference('recipes')).default([]),
   }),
 });
 
