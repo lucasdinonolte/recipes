@@ -1,4 +1,5 @@
 ---
+import { getImage, Image } from 'astro:assets';
 import { getCollection } from 'astro:content';
 
 import { parseRawIngredient, ingredientSlug } from '@/utils/ingredients';
@@ -15,10 +16,28 @@ export async function getStaticPaths() {
 }
 
 const { recipe } = Astro.props;
+const { image, imageAlt } = recipe.data;
+
+const imageProps = image && (() => {
+  const width = Math.min(image.width, 1200);
+  return {
+    src: image,
+    width,
+    widths: [480, 768].filter((candidate) => candidate < width).concat(width),
+    sizes: `(max-width: calc(${width}px + 1.25rem)) calc(100vw - 1.25rem), ${width}px`,
+  };
+})();
 ---
 
-<Base title={recipe.data.title} showCloseLink={true} inverted={true}>
+<Base
+  title={recipe.data.title}
+  description={`Rezept für ${recipe.data.title}`}
+  showCloseLink={true}
+  inverted={true}
+>
+
   <div class="view l-grid">
+    
     <ul class="col-span-12 md:col-span-4 f-mono">
       {recipe.data.ingredients.map((ingredient) => {
       const slug = ingredientSlug(parseRawIngredient(ingredient));
@@ -32,6 +51,13 @@ const { recipe } = Astro.props;
       ))}
     </div>
   </div>
+{imageProps && (
+<div class="l-grid py-8">
+  <div class="col-span-8 md:col-span-3 md:col-start-10">
+      <Image {...imageProps} format="webp" alt={imageAlt ?? ''} class="recipe-image" />
+  </div>
+</div>
+    )}
 </Base>
 
 <style>

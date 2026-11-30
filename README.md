@@ -25,6 +25,17 @@ There's nothing special about `src/components/`, but that's where we like to put
 
 Any static assets, like images, can be placed in the `public/` directory.
 
+## Recipe images
+
+To add a photo to a recipe, put it under `src/` and reference it relative to the recipe’s YAML file:
+
+```yaml
+image: ./pasta-e-ceci.jpg
+imageAlt: "Pasta mit Kichererbsen in einer Schüssel"
+```
+
+Both fields are optional. Provide `imageAlt` if the photo conveys information; omit it for decorative photos. Astro generates responsive AVIF and WebP variants at build time.
+
 ## 🧞 Commands
 
 All commands are run from the root of the project, from a terminal:

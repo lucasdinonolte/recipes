@@ -5,9 +5,11 @@ import { paths } from '@/constants/paths';
 
 interface Props {
   title?: string;
+  pageTitle?: string;
+  description: string;
   showCloseLink?: boolean;
   inverted?: boolean;
-  stats: {
+  stats?: {
     totalRecipes?: number;
     totalIngredients?: number;
   };
@@ -15,17 +17,33 @@ interface Props {
 
 import '@/styles/variables.css';
 
-const { inverted, title, showCloseLink, stats = {} } = Astro.props;
+const { inverted, title, pageTitle = title, description, showCloseLink, stats = {} } = Astro.props;
+const siteTitle = 'Rezeptsammlung';
 ---
 
 <html lang="de-DE">
 	<head>
 		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link id="site-favicon" rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<meta name="viewport" content="width=device-width" />
-		<title>Astro</title>
+		<title>{pageTitle ? `${pageTitle} – ${siteTitle}` : siteTitle}</title>
+		<meta name="description" content={description} />
 
     <ClientRouter />
+    <script>
+      const food = ['🍎', '🥑', '🥕', '🍅', '🥦', '🍋', '🥐', '🧀', '🍝', '🍕', '🍜', '🥟', '🍪'];
+      const emoji = food[Math.floor(Math.random() * food.length)];
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text x="50" y="78" text-anchor="middle" font-size="78">${emoji}</text></svg>`;
+      const faviconUrl = `data:image/svg+xml,${encodeURIComponent(svg)}`;
+
+      function setFavicon(page: Document) {
+        page.querySelector<HTMLLinkElement>('#site-favicon')?.setAttribute('href', faviconUrl);
+      }
+
+      setFavicon(document);
+      // Keep the same emoji when Astro swaps in a new page head.
+      document.addEventListener('astro:before-swap', ({ newDocument }) => setFavicon(newDocument));
+    </script>
 	</head>
   <body data-theme={inverted ? 'inverted' : 'light'}>
     <header class="flex justify-between items-start">
@@ -68,7 +86,7 @@ const { inverted, title, showCloseLink, stats = {} } = Astro.props;
   }
 
   .title {
-text-transform: uppercase;
+    text-transform: uppercase;
     letter-spacing: 0.05em;
   }
 

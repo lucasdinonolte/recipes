@@ -9,12 +9,12 @@ const recipes = await getCollection('recipes');
 const ingredients = await getAllIngredients();
 ---
 
-<Base 
-  stats={{
-    totalIngredients: ingredients.length,
-    }}
-    showCloseLink={true}
-    >
+<Base
+  pageTitle="Zutaten"
+  description="Glossar der Zutaten in allen Rezepten"
+  stats={{ totalIngredients: ingredients.length }}
+  showCloseLink={true}
+>
 <ul>
   {ingredients.map((ingredient, i) => (
 <li class="item" style={`animation-delay: ${i * 35}ms`}>

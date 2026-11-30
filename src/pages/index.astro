@@ -10,8 +10,9 @@ const ingredients = await getAllIngredients();
 ---
 
 
-<Base stats={{
-      totalRecipes: recipes.length,
-  }}>
+<Base
+  description="Sammlung von Rezepten"
+  stats={{ totalRecipes: recipes.length }}
+>
   <RecipeList recipes={recipes} />
 </Base>

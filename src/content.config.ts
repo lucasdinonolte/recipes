@@ -4,8 +4,10 @@ import { glob } from 'astro/loaders';
 
 const recipes = defineCollection({
   loader: glob({ pattern: '**/*.yaml', base: './src/content/recipes' }),
-  schema: z.object({
+  schema: ({ image }) => z.object({
     title: z.string(),
+    image: image().optional(),
+    imageAlt: z.string().optional(),
     ingredients: z.array(z.string()),
     steps: z.array(z.string()),
     prepTime: z.coerce.number(),
